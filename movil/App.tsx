@@ -6,7 +6,7 @@ import * as Llavero from 'expo-secure-store';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { AppState, KeyboardAvoidingView, View } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { initialWindowMetrics, SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Ritmo } from '../nucleo/ritmo.ts';
 import { Telefono } from '../nucleo/telefono.ts';
 import { aparato } from './aparato.ts';
@@ -64,7 +64,8 @@ export function App() {
       <StatusBar style="light" />
       <SafeAreaView edges={['top']} style={{ backgroundColor: c.verde }} />
       <SafeAreaView edges={['bottom', 'left', 'right']} style={{ flex: 1, backgroundColor: c.papel }}>
-        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+        {/* Sin contar la barra de estado, el teclado tapa parte del botón de abajo. */}
+        <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={initialWindowMetrics?.insets.top ?? 0} style={{ flex: 1 }}>
           {!letras ? <View /> : !acepto ? (
             <Descargo alAceptar={() => { Llavero.setItem('descargo', '1'); aceptar(true); }} />
           ) : !acceso || r?.fin === 'sin_acceso' ? (

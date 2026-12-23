@@ -41,8 +41,10 @@ const campo = async (nombre: string, valor: string, borrar = 0) => {
   await tocar(await espera(nombre, (n) => n.clase.endsWith('EditText') && (n.texto.includes(nombre) || (borrar > 0 && n.texto.startsWith('https')))));
   if (borrar) sh(`input keyevent KEYCODE_MOVE_END ${'67 '.repeat(borrar)}`);
   sh(`input text '${valor.replaceAll(' ', '%s')}'`);
-  sh('input keyevent 111'); // cierra el teclado
-  await dormir(700);
+  await dormir(500);
+  if (nombre.startsWith('Nombre')) captura('teclado');
+  if (sh('dumpsys input_method').includes('mInputShown=true')) sh('input keyevent 4'); // Atrás cierra el teclado
+  await dormir(900);
 };
 const captura = (n: string) => writeFileSync(`capturas/${n}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 5e7 }));
 async function hasta(que: string, sirve: () => boolean, s = 45): Promise<void> {
