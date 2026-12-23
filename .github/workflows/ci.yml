@@ -1,0 +1,104 @@
+name: CI y despliegue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+        env: { RUTA_RONDAS: '1500' }
+      - run: npm audit
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push'
+        with: { path: dist }
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: ruta, chip: arm64-v8a, prueba: '0' }
+          - { nombre: ruta-prueba, chip: x86_64, prueba: '1' }
+    env:
+      RUTA_PRUEBA: ${{ matrix.prueba }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - run: ./gradlew assembleRelease -PreactNativeArchitectures=${{ matrix.chip }}
+        working-directory: android
+      - run: mv android/app/build/outputs/apk/release/app-release.apk ${{ matrix.nombre }}.apk
+      - name: Revisar permisos y conexiones del instalador
+        if: matrix.prueba == '0'
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          $AAPT dump permissions ruta.apk
+          ! $AAPT dump permissions ruta.apk | grep -E "RECORD_AUDIO|LOCATION|CONTACTS|EXTERNAL_STORAGE|SYSTEM_ALERT_WINDOW"
+          ! $AAPT dump xmltree --file AndroidManifest.xml ruta.apk | grep -E "usesCleartextTraffic.*true|allowBackup.*true|debuggable.*true"
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.nombre }}', path: '${{ matrix.nombre }}.apk' }
+
+  telefono:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: ruta-prueba }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated
+          disable-animations: true
+          script: node pruebas/android.ts ruta-prueba.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capturas, path: capturas }
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: [pruebas, telefono]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
