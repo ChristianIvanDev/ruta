@@ -1,0 +1,100 @@
+:root { --verde: #0a5c36; --hondo: #063d24; --suave: #e0eee5; --papel: #f5f4ee; --tinta: #14201a; --gris: #55605a; --linea: #d2d5ca; --amarillo: #ffc629; --rojo: #a8201a; --asfalto: #3c4441; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #e6e8df; color: var(--tinta); font: 17px/1.5 Overpass_400Regular, system-ui, sans-serif; }
+h1, h2, h4, strong, b, .fuerte { font-family: Overpass_800ExtraBold, system-ui, sans-serif; font-weight: normal; }
+h2, h4, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; border: 2px solid var(--verde); border-radius: 8px; background: #fff; color: var(--verde); padding: 8px 14px; font-family: Overpass_600SemiBold, system-ui, sans-serif; }
+button:disabled { cursor: default; border-color: var(--linea); color: var(--gris); }
+button.fuerte { background: var(--verde); color: #fff; }
+button.fuerte:disabled { background: var(--linea); color: var(--gris); }
+:focus-visible { outline: 3px solid #1257c9; outline-offset: 2px; }
+a { color: var(--verde); }
+
+header { display: flex; align-items: center; gap: 24px; max-width: 1320px; margin: 0 auto; padding: 22px 24px 14px; }
+.letrero { background: var(--verde); padding: 6px; border-radius: 14px; flex: none; }
+.letrero h1 { margin: 0; color: #fff; font-size: 46px; line-height: 1; padding: 15px 26px 9px; border: 3px solid #fff; border-radius: 10px; }
+.lema { font-family: Overpass_600SemiBold, system-ui, sans-serif; font-size: 22px; line-height: 1.3; }
+header p + p { color: var(--gris); max-width: 75ch; }
+
+main { max-width: 1320px; margin: 0 auto; padding: 0 24px 40px; }
+.situaciones { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 18px; display: grid; gap: 12px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opciones button[aria-pressed='true'], .pestanas button[aria-pressed='true'] { background: var(--amarillo); border-color: var(--tinta); color: var(--tinta); }
+.relato { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 58px; font-size: 18px; }
+.relato p { max-width: 80ch; }
+.relato b { margin-right: 6px; }
+.relato button { flex: none; }
+
+.escena { display: grid; grid-template-columns: 384px minmax(200px, 260px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.pestanas { display: flex; gap: 8px; margin-bottom: 10px; }
+.pestanas button { flex: 1; padding: 8px 4px; }
+.telefono { height: 690px; border: 10px solid #1d2420; border-radius: 34px; overflow: hidden; display: flex; background: var(--papel); }
+
+.camino { container-type: inline-size; padding-top: 54px; }
+.camino fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.camino legend { font-family: Overpass_800ExtraBold, system-ui, sans-serif; padding: 0; margin-bottom: 4px; }
+.camino label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.camino input { width: 20px; height: 20px; margin: -4px 0 0; accent-color: var(--verde); flex: none; }
+.via { position: relative; margin: 0 -18px; background: var(--asfalto); padding: 7px 0; overflow: hidden; }
+.carril { height: 52px; }
+.carril + .carril { border-top: 4px dashed var(--amarillo); }
+.carga { position: absolute; top: 13px; width: 32cqw; min-width: 32cqw; height: 40px; display: grid; place-items: center; text-align: center; border-radius: 6px; background: #fff; font: 14px/1.05 Overpass_800ExtraBold, system-ui, sans-serif; padding: 3px 2px 0; }
+.ida { left: 0; }
+.vuelta { right: 0; top: 69px; background: var(--suave); }
+.barrera { position: absolute; left: calc(50% + 10cqw); top: 0; width: 12px; height: 63px; background: repeating-linear-gradient(0deg, #fff 0 10px, #d0342c 10px 20px); }
+.pierde .barrera { left: calc(50% - 10cqw - 12px); top: 63px; }
+.sin .barrera { height: 100%; }
+
+.oficina { background: #fff; border-radius: 12px; padding: 16px; }
+.oficina h2 { font-size: 22px; margin-bottom: 8px; }
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista > li { border-top: 1.5px solid var(--linea); }
+.renglon { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; border-radius: 0; text-align: left; padding: 10px 4px; color: var(--tinta); min-height: 62px; }
+.folio { color: var(--gris); font-variant-numeric: tabular-nums; }
+.quien { flex: 1; min-width: 0; display: grid; font-family: Overpass_400Regular, system-ui, sans-serif; line-height: 1.35; }
+.quien > span { color: var(--gris); font-size: 16px; }
+.estado { font-size: 15px; padding: 4px 9px 2px; border-radius: 5px; background: #eceee6; white-space: nowrap; }
+.estado.entregada { background: var(--verde); color: #fff; }
+.estado.duda { background: var(--amarillo); }
+.estado.no_entregada, .estado.cancelada { background: var(--asfalto); color: #fff; }
+.hoja { padding: 4px 4px 18px; display: grid; gap: 14px; }
+.hoja form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.hoja label { display: grid; gap: 3px; font-size: 16px; color: var(--gris); }
+.hoja input { min-height: 44px; border: 1.5px solid var(--gris); border-radius: 8px; padding: 8px 10px; color: var(--tinta); width: 100%; font-size: 17px; }
+.acciones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.falla { grid-column: 1 / -1; color: var(--rojo); }
+.revisar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff3cf; border-radius: 8px; padding: 10px 12px; }
+.pruebas { display: flex; flex-wrap: wrap; gap: 12px; }
+.pruebas img, .pruebas .trazo { width: 210px; height: 140px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--linea); background: #fff; }
+.trazo path { fill: none; stroke: var(--tinta); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.historia { margin: 0; padding-left: 22px; }
+.historia li { padding: 2px 0; }
+.historia .pruebas { margin: 6px 0; }
+.nota { color: var(--gris); }
+
+dialog { border: 0; border-radius: 14px; padding: 26px; max-width: 560px; width: calc(100% - 32px); color: var(--tinta); }
+dialog::backdrop { background: rgb(6 30 18 / 0.75); }
+dialog p { margin: 12px 0; }
+dialog button { width: 100%; margin-top: 6px; }
+
+@media (max-width: 1060px) {
+  .escena { grid-template-columns: minmax(0, 1fr); }
+  .lado { width: 100%; max-width: 420px; margin: 0 auto; }
+  .camino { padding-top: 0; order: -1; }
+  .camino fieldset { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .via { margin: 0; border-radius: 8px; }
+}
+@media (max-width: 640px) {
+  header { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 16px 12px; }
+  .letrero h1 { font-size: 36px; }
+  .lema { font-size: 20px; }
+  main { padding: 0 10px 190px; }
+  .opciones button { padding: 6px 10px; font-size: 16px; }
+  /* Lo que dice cada paso pasa en el teléfono y en la oficina: se queda a la vista mientras se baja a mirarlos. */
+  .relato { position: fixed; z-index: 2; inset: auto 0 0; background: #fff; border-top: 2px solid var(--verde); padding: 10px 14px max(12px, env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 8px; font-size: 17px; line-height: 1.35; }
+  .telefono { height: 560px; border-width: 7px; border-radius: 26px; }
+  .hoja form { grid-template-columns: minmax(0, 1fr); }
+  .renglon { flex-wrap: wrap; gap: 4px 12px; }
+}
