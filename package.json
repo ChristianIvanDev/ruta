@@ -1,0 +1,56 @@
+{
+  "name": "ruta",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Entregas con foto y firma que funcionan sin señal y se sincronizan sin perder nada.",
+  "scripts": {
+    "api": "node api/servidor.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "android": "expo run:android",
+    "demo": "vite demo",
+    "build": "vite build demo"
+  },
+  "dependencies": {
+    "@expo-google-fonts/overpass": "0.4.2",
+    "@hono/node-server": "2.1.13",
+    "@noble/hashes": "2.5.1",
+    "expo": "58.1.5",
+    "expo-crypto": "58.0.9",
+    "expo-font": "58.0.12",
+    "expo-image-manipulator": "58.0.16",
+    "expo-image-picker": "58.0.10",
+    "expo-network": "58.0.6",
+    "expo-secure-store": "58.0.4",
+    "expo-sqlite": "58.0.20",
+    "expo-status-bar": "58.0.6",
+    "hono": "5.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "0.21.4",
+    "sql.js": "1.17.0"
+  },
+  "devDependencies": {
+    "@fontsource/overpass": "5.3.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/sql.js": "1.16.1",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "main": "index.ts",
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
+    "minimatch": "11.0.22",
+    "plist": "6.0.1"
+  }
+}
