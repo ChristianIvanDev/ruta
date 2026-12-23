@@ -2,7 +2,7 @@
 
 El chofer cierra sus entregas con foto y firma aunque no haya señal, y todo se sincroniza después sin duplicarse ni perderse. Hecho en React Native con SQLite.
 
-**[Corta la señal en tu navegador](https://christianivandev.github.io/ruta/)**
+**[Corta la señal en tu navegador](https://christianivandev.github.io/ruta/)** · [Instalador para Android](https://github.com/ChristianIvanDev/ruta/releases/latest)
 
 ![Teléfono y oficina cambiaron las mismas señas: el chofer elige cuáles se quedan](docs/demo.png)
 
@@ -33,6 +33,8 @@ El chofer cierra sus entregas con foto y firma aunque no haya señal, y todo se 
 - **Defensas quitadas a propósito:** quité 52, una por una. Al principio 7 pasaron sin que ninguna prueba lo notara, así que reforcé esas pruebas. Ahora detectan las 52.
 - **En Android:** GitHub Actions compila el instalador, lo abre en un teléfono virtual y repite lo principal: toma la foto, firma, corta la señal, cierra la aplicación a la fuerza y comprueba que se envíe una sola vez.
 
+![En Android: firma, entrega guardada sin señal y todo enviado](docs/android.png)
+
 La demostración usa las mismas pantallas, la misma sincronización y la misma API que la aplicación. Solo la red y la cámara son simuladas.
 
 ## Probarlo en tu computadora
@@ -61,7 +63,8 @@ Para compilar la aplicación con el SDK de Android: `npm run android`. La aplica
 - La base del servidor es un archivo de SQLite: sirve para una empresa pequeña en una sola máquina.
 - La base del teléfono no está cifrada por la aplicación; depende del cifrado del propio teléfono. La ficha de acceso sí va en el almacén seguro.
 - La hora de cada entrega es la del teléfono. El servidor guarda además cuándo la recibió.
-- Solo Android. Publicarla en una tienda cuesta, así que no está en ninguna.
+- Solo Android, probada en un Android 14 virtual y no en un teléfono físico. Publicarla en una tienda cuesta, así que no está en ninguna.
+- El instalador lleva la llave de prueba de React Native, que es pública. Para repartirlo, compílalo con la tuya.
 - No borra entregas antiguas. Quien la use debe fijar cuánto tiempo guarda fotos y firmas, que son datos personales, y tener su aviso de privacidad.
 
 Las decisiones y sus razones están en [docs/DECISIONES.md](docs/DECISIONES.md).
